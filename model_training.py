@@ -31,5 +31,3 @@ print(f"✅ Model Accuracy: {accuracy * 100:.2f}%")
 joblib.dump(model, "trained_model.pkl")
 joblib.dump(X_train.columns.tolist(), "model_columns.pkl")
 print("✅ Model & columns saved.")
-
-
