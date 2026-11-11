@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="10">
+<title>IDS dashboard</title><style>
+body{font:16px Arial,sans-serif;background:#f3f6fa;color:#17243a;margin:0}main{max-width:1050px;margin:2rem auto;padding:0 1rem}.card{background:white;padding:1.25rem;margin:1rem 0;border-radius:10px;box-shadow:0 4px 20px #17243a18}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.6rem;text-align:left;border-bottom:1px solid #ddd}.scroll{overflow:auto}.notice{color:#744b00}
+</style></head><body><main>
+<h1>Intrusion detection dashboard</h1>
+<p class="notice">Experimental predictions. The model is trained on historical NSL-KDD data and has not been validated on live traffic. Do not rely on it for security decisions.</p>
+<section class="card"><h2>Live connection predictions</h2><p>Normal: <strong>{{ counts.get('normal', 0) }}</strong> &nbsp; Predicted attack: <strong>{{ counts.get('attack', 0) }}</strong></p><p>Refreshes every 10 seconds. Results are predictions, not confirmed incidents.</p>
+<div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Protocol</th><th>Duration (s)</th><th>Source bytes</th><th>Return bytes</th><th>Prediction</th></tr></thead><tbody>{% for event in events %}<tr>{% for value in event %}<td>{{ value }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="6">No live connections recorded yet. Start the live detector.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="card"><h2>Separate test dataset</h2>{% if report %}<p>Binary model accuracy: {{ '%.1f'|format(report.test.accuracy * 100) }}% · Attack recall: {{ '%.1f'|format(report.test.attack_recall * 100) }}% · Normal traffic incorrectly flagged: {{ '%.1f'|format(report.test.false_positive_rate * 100) }}%</p><p>These are offline NSL-KDD results, not measurements of live performance.</p>{% else %}<p>Train the live-feature model to view evaluation results.</p>{% endif %}</section>
+</main></body></html>
